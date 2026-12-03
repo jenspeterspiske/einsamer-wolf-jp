@@ -76,29 +76,82 @@ body.yule-season::after{
   z-index:1;
 }
 body.yule-season::before{
-  opacity:.22;
+  opacity:.62;
   background:
-    radial-gradient(ellipse at 18% 8%,rgba(73,177,190,.22),transparent 36%),
-    radial-gradient(ellipse at 78% 12%,rgba(95,119,190,.2),transparent 38%),
-    radial-gradient(ellipse at 50% 0%,rgba(226,187,111,.10),transparent 42%);
-  animation:yule-aurora 18s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 12% 12%,rgba(53,205,190,.28),transparent 38%),
+    radial-gradient(ellipse at 78% 18%,rgba(75,139,220,.27),transparent 40%),
+    radial-gradient(ellipse at 48% 0%,rgba(226,187,111,.14),transparent 44%);
+  filter:blur(8px);
+  animation:yule-aurora 13s ease-in-out infinite alternate;
 }
 body.yule-season::after{
-  opacity:.32;
+  opacity:.58;
   background-image:
-    radial-gradient(2px 2px at 24px 38px,rgba(239,248,255,.85) 50%,transparent 60%),
-    radial-gradient(1.5px 1.5px at 115px 92px,rgba(239,248,255,.72) 50%,transparent 60%),
-    radial-gradient(1px 1px at 178px 24px,rgba(239,248,255,.7) 50%,transparent 60%);
-  background-size:210px 150px;
-  animation:yule-snow 24s linear infinite;
+    radial-gradient(2.5px 2.5px at 24px 38px,rgba(239,248,255,.95) 50%,transparent 65%),
+    radial-gradient(2px 2px at 115px 92px,rgba(239,248,255,.9) 50%,transparent 65%),
+    radial-gradient(1.5px 1.5px at 178px 24px,rgba(239,248,255,.85) 50%,transparent 65%),
+    radial-gradient(2px 2px at 70px 130px,rgba(239,248,255,.8) 50%,transparent 65%);
+  background-size:190px 165px;
+  animation:yule-snow 16s linear infinite;
 }
 body.yule-season>nav,
 body.yule-season>.hero,
 body.yule-season>main,
 body.yule-season>footer{position:relative;z-index:2}
+body.yule-season>.hero{isolation:isolate;overflow:hidden}
+body.yule-season .hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.62;
+  background-image:
+    radial-gradient(2.5px 2.5px at 20px 30px,#f5fbff 50%,transparent 65%),
+    radial-gradient(2px 2px at 90px 105px,#eaf7ff 50%,transparent 65%),
+    radial-gradient(1.5px 1.5px at 155px 65px,#fff 50%,transparent 65%);
+  background-size:180px 145px;
+  animation:yule-snow 14s linear infinite;
+}
+body.yule-season .hero>*{position:relative;z-index:1}
 body.yule-season>nav{
   border-bottom:1px solid rgba(229,184,93,.42);
   box-shadow:0 4px 18px rgba(67,130,157,.12);
+}
+.yule-fenrir-emblem{
+  display:block;
+  width:104px;
+  height:104px;
+  margin:2px auto 4px;
+  object-fit:cover;
+  object-position:top;
+  border-radius:50%;
+  border:2px solid #e5c779;
+  box-shadow:0 0 0 5px rgba(229,184,93,.10),0 0 28px rgba(83,190,211,.48),0 0 42px rgba(229,184,93,.18);
+}
+.yule-fenrir-caption{
+  margin:5px 0 18px;
+  color:#e8d39e;
+  letter-spacing:.28em;
+  font-size:.9rem;
+  text-shadow:0 0 12px rgba(83,190,211,.55);
+}
+body.yule-season #albumankuendigung .yule-ep-panel{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(59,156,180,.23),transparent 48%),
+    linear-gradient(145deg,#172b40,#101c2b 62%,#211f24);
+  border:1px solid rgba(239,202,125,.95);
+  box-shadow:0 0 28px rgba(80,185,205,.24),0 0 34px rgba(198,154,74,.2),inset 0 0 34px rgba(83,190,211,.08);
+}
+body.yule-season #albumankuendigung .yule-ep-panel::before{
+  content:"✦ ᛉ ✦";
+  display:block;
+  margin:0 auto 10px;
+  color:#e9cf91;
+  letter-spacing:.5em;
+  text-shadow:0 0 16px rgba(229,184,93,.65);
 }
 .yule-greeting{
   display:none;
@@ -124,8 +177,8 @@ body.yule-season .section h2{
   text-shadow:0 0 16px rgba(91,161,190,.15);
 }
 @keyframes yule-snow{
-  from{background-position:0 -150px,0 -150px,0 -150px}
-  to{background-position:0 900px,0 750px,0 1050px}
+  from{background-position:0 -165px,0 -165px,0 -165px,0 -165px}
+  to{background-position:0 900px,0 750px,0 1050px,0 820px}
 }
 @keyframes yule-aurora{
   from{transform:translateX(-1.5%) scale(1);opacity:.65}
@@ -187,7 +240,9 @@ body.yule-season .section h2{
 
 <section class="section" id="albumankuendigung">
 <h2>JÓL – DIE WEIHNACHTS-EP</h2>
-<div class="panel" style="text-align:center">
+<div class="panel yule-ep-panel" style="text-align:center">
+<img class="yule-fenrir-emblem" src="fenrir-wolf-avatar.png" alt="Fenrir, das Symbol des Wolfsreviers">
+<p class="yule-fenrir-caption">ᚠ · FENRIR · ᛟ</p>
 <p class="gold" style="letter-spacing:.12em;font-size:1.35rem">Erscheinungstermin: 11.12.2026</p>
 <p>Ein musikalischer Gruß zur Weihnachtszeit – mit Gedanken über die lange Nacht, Menschlichkeit, Hoffnung und das Licht, das zurückkehrt.</p>
 <p>Das persönliche Vorstellungsvideo zur EP – direkt aus dem Wolfsrevier.</p>
