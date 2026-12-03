@@ -60,6 +60,82 @@ nav a{margin:0 4px;font-size:12px}
 .social-links{flex-direction:column;align-items:center}
 .social-link{width:100%;max-width:280px}
 }
+
+/* Saisonale JÓL-Gestaltung 2026: rein dekorativ, ohne bestehende Funktionen zu verändern */
+body.yule-season{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(38,91,117,.22),transparent 48%),
+    linear-gradient(180deg,#081522 0%,#070d17 48%,#0a1420 100%);
+}
+body.yule-season::before,
+body.yule-season::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+body.yule-season::before{
+  opacity:.22;
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(73,177,190,.22),transparent 36%),
+    radial-gradient(ellipse at 78% 12%,rgba(95,119,190,.2),transparent 38%),
+    radial-gradient(ellipse at 50% 0%,rgba(226,187,111,.10),transparent 42%);
+  animation:yule-aurora 18s ease-in-out infinite alternate;
+}
+body.yule-season::after{
+  opacity:.32;
+  background-image:
+    radial-gradient(2px 2px at 24px 38px,rgba(239,248,255,.85) 50%,transparent 60%),
+    radial-gradient(1.5px 1.5px at 115px 92px,rgba(239,248,255,.72) 50%,transparent 60%),
+    radial-gradient(1px 1px at 178px 24px,rgba(239,248,255,.7) 50%,transparent 60%);
+  background-size:210px 150px;
+  animation:yule-snow 24s linear infinite;
+}
+body.yule-season>nav,
+body.yule-season>.hero,
+body.yule-season>main,
+body.yule-season>footer{position:relative;z-index:2}
+body.yule-season>nav{
+  border-bottom:1px solid rgba(229,184,93,.42);
+  box-shadow:0 4px 18px rgba(67,130,157,.12);
+}
+.yule-greeting{
+  display:none;
+  color:#e7d5a9;
+  letter-spacing:.12em;
+  font-size:.95rem;
+  text-shadow:0 0 12px rgba(104,195,210,.65),0 0 18px rgba(229,184,93,.35);
+}
+body.yule-season .yule-greeting{display:block}
+body.yule-season .hero{
+  box-shadow:inset 0 0 90px rgba(72,151,178,.16);
+}
+body.yule-season #albumankuendigung .panel{
+  border-color:rgba(229,184,93,.82);
+  box-shadow:0 0 26px rgba(80,158,181,.16),0 0 24px rgba(198,154,74,.12);
+  background:linear-gradient(145deg,#122337,#101c2b 62%,#172333);
+}
+body.yule-season #albumankuendigung h2::after{
+  content:" ✦";
+  color:#e5b85d;
+}
+body.yule-season .section h2{
+  text-shadow:0 0 16px rgba(91,161,190,.15);
+}
+@keyframes yule-snow{
+  from{background-position:0 -150px,0 -150px,0 -150px}
+  to{background-position:0 900px,0 750px,0 1050px}
+}
+@keyframes yule-aurora{
+  from{transform:translateX(-1.5%) scale(1);opacity:.65}
+  to{transform:translateX(1.5%) scale(1.04);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  body.yule-season::before,
+  body.yule-season::after{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -81,6 +157,7 @@ nav a{margin:0 4px;font-size:12px}
 <div class="gold">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ</div>
 <h1>einsamer_Wolf_JP</h1>
 <h2>Willkommen im Wolfsrevier</h2>
+<p class="yule-greeting" aria-hidden="true">✦ JÓL · Das Licht kehrt zurück ✦</p>
 <p class="gold" style="letter-spacing:normal">Nicht perfekt. Nicht angepasst. Einfach ich!</p>
 <div class="gold">ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ</div>
 <div style="text-align:center;margin-top:18px"><button type="button" class="trail-button" data-trail="hero">🐾 Spur entdecken</button><p class="trail-message" id="trail-message-hero" hidden><strong>Der Anfang:</strong> Jede Reise beginnt mit einem ersten Schritt. Schön, dass du deinen Weg ins Wolfsrevier gefunden hast.</p></div>
@@ -464,6 +541,16 @@ document.querySelectorAll('[data-trail]').forEach(button=>{
  });
 });
 updateTrail();
+
+
+// Saisonale JÓL-Akzente nur bis einschließlich 31.12.2026 aktivieren.
+(function(){
+  const now=new Date();
+  const seasonEnds=new Date(2027,0,1,0,0,0,0);
+  if(now<seasonEnds){
+    document.body.classList.add('yule-season');
+  }
+})();
 
 </script>
 </body>
